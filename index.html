@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basics of Engineering + Digital Electronics | Expanded Study Guide</title>
+    <meta
+      name="description"
+      content="Expanded study guide for Basics of Engineering and Digital Electronics with lesson numbers, gate diagrams, and logic lab."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="noise-layer" aria-hidden="true"></div>
+    <div class="progress-track" aria-hidden="true">
+      <span id="scroll-progress"></span>
+    </div>
+
+    <header class="hero reveal" id="top" data-title="Top">
+      <div class="hero-badge">Study Guide</div>
+      <h1>BASICS OF ENGINEERING + DIGITAL ELECTRONICS</h1>
+      <p class="hero-subtitle">Complete revision notes for Modules 1 and 2, with Module 3 preview.</p>
+
+      <div class="hero-flow" aria-label="Learning flow">
+        <span>Electricity</span>
+        <span>Electronics</span>
+        <span>Semiconductors</span>
+        <span>Logic</span>
+        <span>CPU</span>
+        <span>Memory</span>
+      </div>
+
+      <div class="hero-stats">
+        <article class="stat-card">
+          <h3 id="lesson-count">0</h3>
+          <p>Total Lessons</p>
+        </article>
+        <article class="stat-card">
+          <h3>3</h3>
+          <p>Modules</p>
+        </article>
+        <article class="stat-card">
+          <h3>1</h3>
+          <p>Interactive Logic Lab</p>
+        </article>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#module-1" class="button button-primary">Start Module 1</a>
+        <a href="#module-2" class="button button-secondary">Go to Module 2</a>
+      </div>
+
+      <div class="energy-wave" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="toc reveal">
+        <h2>Lesson Navigator</h2>
+        <p>Expanded guide with lesson numbers.</p>
+        <nav>
+          <a href="#study-environment" class="toc-link">Study Environment</a>
+          <a href="#lesson-1-1" class="toc-link">1.1 Course Overview and Orientation</a>
+          <a href="#lesson-1-2" class="toc-link">1.2 Basic Electrical and Electronics Concepts</a>
+          <a href="#lesson-1-3" class="toc-link">1.3 AC and DC Circuits</a>
+          <a href="#lesson-1-5" class="toc-link">1.5 Semiconductors</a>
+          <a href="#lesson-1-7" class="toc-link">1.7 Diodes and Applications</a>
+          <a href="#lesson-1-9" class="toc-link">1.9 Basics of Instrumentation</a>
+          <a href="#lesson-2-1" class="toc-link">2.1 Intro to Digital Electronics</a>
+          <a href="#lesson-2-2" class="toc-link">2.2 Basics of Logic Gates</a>
+          <a href="#lesson-2-4" class="toc-link">2.4 Combinational and Sequential Circuits</a>
+          <a href="#lesson-2-6" class="toc-link">2.6 Laws of Boolean Algebra</a>
+          <a href="#lesson-2-7" class="toc-link">2.7 Assignment and Truth Tables</a>
+          <a href="#lesson-2-8" class="toc-link">2.8 Building Gates with NAND</a>
+          <a href="#lesson-3-1" class="toc-link">3.1 Coming Soon</a>
+          <a href="#gate-diagrams" class="toc-link">All Gate Diagrams</a>
+          <a href="#logic-lab" class="toc-link">Interactive Logic Lab</a>
+          <a href="#high-yield" class="toc-link">End of Study Guide</a>
+        </nav>
+      </aside>
+
+      <main id="content">
+        <section class="study-environment reveal" id="study-environment" data-title="Study Environment">
+          <header class="module-header">
+            <p class="module-kicker">Learning Workspace</p>
+            <h2>Professional Study Environment</h2>
+            <p>Search lessons, mark completion, and revise with diagrams and truth tables.</p>
+          </header>
+
+          <div class="study-controls">
+            <label class="study-input" for="lesson-search">
+              <span>Search Lesson</span>
+              <input id="lesson-search" type="search" placeholder="Try: diode, NAND, instrumentation" autocomplete="off" />
+            </label>
+            <button class="tool-button" id="focus-toggle" type="button" aria-pressed="false">Focus Mode</button>
+            <button class="tool-button" id="motion-toggle" type="button" aria-pressed="false">Calm Motion</button>
+            <button class="tool-button" id="contrast-toggle" type="button" aria-pressed="false">Contrast Boost</button>
+          </div>
+
+          <div class="study-metrics">
+            <article class="metric-card">
+              <h3 id="completed-count">0 / 0</h3>
+              <p>Lessons Completed</p>
+            </article>
+            <article class="metric-card">
+              <h3>6+ Hours</h3>
+              <p>Expanded Revision Time</p>
+            </article>
+            <article class="metric-card">
+              <h3 id="current-lesson">Start with Lesson 1.1</h3>
+              <p>Current Learning Position</p>
+            </article>
+          </div>
+
+          <p class="study-note">Use <strong>Mark Complete</strong> inside each lesson. Progress is saved in your browser.</p>
+        </section>
+
+        <section class="module reveal" id="module-1" data-title="Module 1">
+          <header class="module-header">
+            <p class="module-kicker">Module 1</p>
+            <h2>MODULE 1: BASICS OF ELECTRICAL AND ELECTRONICS ENGINEERING</h2>
+            <p>Basics of Electrical and Electronics Engineering.</p>
+          </header>
+
+          <article class="lesson reveal" id="lesson-1-1" data-title="1.1 Course Overview and Orientation">
+            <h3>1.1 BASICS OF ENGINEERING | COURSE OVERVIEW AND ORIENTATION</h3>
+            <p>
+              This course introduces the basic ideas behind electrical and electronic systems and shows how they connect to computer science.
+            </p>
+            <p>
+              At first, a computer may look like it is only about code. But in reality, every program runs on hardware, and that hardware depends on
+              electrical signals, electronic components, logic circuits, and memory. This is why understanding electronics is important for CS students.
+            </p>
+
+            <h4>The Learning Path of This Course</h4>
+            <ul>
+              <li>Electricity powers devices</li>
+              <li>Electronics controls the flow of electricity</li>
+              <li>Semiconductors allow controlled conduction</li>
+              <li>Diodes guide current in one direction</li>
+              <li>Sensors collect information from the real world</li>
+              <li>Logic gates make decisions using 0s and 1s</li>
+              <li>Boolean algebra provides the rules for digital logic</li>
+              <li>Combinational and sequential circuits build useful systems</li>
+              <li>CPU and memory work together to create a computer</li>
+            </ul>
+
+            <h4>Why This Is Important for a CS Engineer</h4>
+            <ul>
+              <li>Software does not run in isolation</li>
+              <li>Programs depend on hardware behavior</li>
+              <li>Hardware knowledge is useful in AI, embedded devices, robotics, IoT, and mobile systems</li>
+            </ul>
+
+            <p class="key-sentence">Key sentence: Electricity becomes signals, signals become logic, and logic becomes computation.</p>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Know the relationship between hardware and software</li>
+              <li>Understand why CS students study electronics</li>
+              <li>Remember the overall flow from electricity to computation</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-1-2" data-title="1.2 Basic Electrical and Electronics Concepts">
+            <h3>1.2 INTRODUCTION TO BASIC ELECTRICAL AND ELECTRONICS CONCEPTS</h3>
+            <p>
+              Before learning circuits, you need to understand three basic electrical quantities: current, voltage, and resistance.
+            </p>
+
+            <div class="lesson-grid">
+              <div>
+                <h4>Current</h4>
+                <p>Current is the flow of electric charge through a conductor. It tells us how much electricity is moving through a wire at a given time.</p>
+                <ul>
+                  <li>Symbol: I</li>
+                  <li>Unit: ampere (A)</li>
+                </ul>
+
+                <h4>Voltage</h4>
+                <p>Voltage is electrical pressure. It is the force that pushes electric charges through a circuit.</p>
+                <ul>
+                  <li>Symbol: V</li>
+                  <li>Unit: volt (V)</li>
+                </ul>
+
+                <h4>Resistance</h4>
+                <p>Resistance is the opposition to current flow. It shows how much a material resists the movement of electric charge.</p>
+                <ul>
+                  <li>Symbol: R</li>
+                  <li>Unit: ohm (&Omega;)</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>Ohm's Law</h4>
+                <div class="formula-card">
+                  <p>V = I &times; R</p>
+                  <p>This law relates voltage, current, and resistance. If you know any two values, you can calculate the third.</p>
+                  <p>Example: If 9 V is applied across a 3 &Omega; resistor:</p>
+                  <p>I = V / R = 9 / 3 = 3 A</p>
+                </div>
+
+                <h4>Basic Components</h4>
+                <p><strong>Resistor:</strong></p>
+                <ul>
+                  <li>Limits current flow</li>
+                  <li>Protects components</li>
+                  <li>Controls current in a circuit</li>
+                </ul>
+
+                <p><strong>Capacitor:</strong></p>
+                <ul>
+                  <li>Stores electric charge</li>
+                  <li>Releases charge when needed</li>
+                  <li>Useful in timing and smoothing circuits</li>
+                </ul>
+
+                <p><strong>Inductor:</strong></p>
+                <ul>
+                  <li>Stores energy in a magnetic field</li>
+                  <li>Opposes sudden changes in current</li>
+                  <li>Used in power systems and filters</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>Kirchhoff's Laws</h4>
+            <p><strong>KVL (Kirchhoff's Voltage Law):</strong></p>
+            <p>The sum of voltages in a closed loop is zero. This means the total voltage rise and voltage drop around a loop balance each other.</p>
+            <p><strong>KCL (Kirchhoff's Current Law):</strong></p>
+            <p>The sum of currents entering a junction equals the sum of currents leaving it. Current does not disappear at a node.</p>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Know current, voltage, and resistance with units</li>
+              <li>Memorize Ohm's law</li>
+              <li>Understand resistor, capacitor, and inductor functions</li>
+              <li>Know KVL and KCL in simple words</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-1-3" data-title="1.3 AC and DC Circuits">
+            <h3>1.3 AC AND DC CIRCUITS</h3>
+            <p>Electrical current is mainly of two types: AC and DC.</p>
+
+            <div class="lesson-grid split-bands">
+              <div class="band-card ac-band">
+                <h4>AC (Alternating Current)</h4>
+                <p>AC changes direction periodically. The current goes one way, then reverses, and repeats.</p>
+                <h4>Why AC Is Important</h4>
+                <ul>
+                  <li>Used in home electricity</li>
+                  <li>Efficient for long-distance transmission</li>
+                  <li>Voltage can be increased or decreased using transformers</li>
+                </ul>
+                <h4>Properties of AC</h4>
+                <ul>
+                  <li>Direction changes periodically</li>
+                  <li>Voltage varies with time</li>
+                  <li>Usually follows a sine wave</li>
+                  <li>Frequency is 50 Hz or 60 Hz</li>
+                  <li>Suitable for long-distance transmission</li>
+                </ul>
+                <h4>AC Wave Properties</h4>
+                <ul>
+                  <li>Amplitude: maximum height of the wave</li>
+                  <li>Frequency: number of cycles per second</li>
+                  <li>Wavelength: distance between peaks</li>
+                  <li>Period: time for one complete cycle</li>
+                </ul>
+                <h4>Applications of AC</h4>
+                <ul>
+                  <li>Household power supply</li>
+                  <li>Motors</li>
+                  <li>Fans</li>
+                  <li>Air conditioners</li>
+                  <li>Industrial machinery</li>
+                </ul>
+              </div>
+
+              <div class="band-card dc-band">
+                <h4>DC (Direct Current)</h4>
+                <p>DC flows in only one direction and does not reverse.</p>
+                <h4>Why DC Is Important</h4>
+                <ul>
+                  <li>Used in batteries</li>
+                  <li>Used by electronic devices</li>
+                  <li>Provides stable voltage</li>
+                </ul>
+                <h4>Properties of DC</h4>
+                <ul>
+                  <li>One-direction current flow</li>
+                  <li>Constant voltage</li>
+                  <li>Zero frequency</li>
+                  <li>Less suitable for long-distance transmission</li>
+                </ul>
+                <h4>Applications of DC</h4>
+                <ul>
+                  <li>Batteries</li>
+                  <li>Smartphones</li>
+                  <li>Laptops</li>
+                  <li>Solar panels</li>
+                  <li>Electric vehicles</li>
+                  <li>LEDs</li>
+                  <li>Computer internal circuits</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>Conversion Between AC and DC</h4>
+            <ul>
+              <li>AC to DC is needed for devices that require battery-like power</li>
+              <li>DC to AC is needed when using DC sources to run AC equipment</li>
+            </ul>
+            <p class="key-sentence">Key idea: AC is like a two-way street, while DC is like a one-way street.</p>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Know the definition of AC and DC</li>
+              <li>Be able to compare their properties</li>
+              <li>Remember major applications of each</li>
+              <li>Know why AC is used in power transmission and DC in electronics</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-1-5" data-title="1.5 Semiconductors">
+            <h3>1.5 SEMICONDUCTORS</h3>
+            <p>
+              Semiconductors are materials that conduct electricity under certain conditions but not as freely as conductors.
+              This is why they are called controlled conductors.
+            </p>
+
+            <div class="lesson-grid">
+              <div>
+                <h4>Why Semiconductors Matter</h4>
+                <p>They are the foundation of:</p>
+                <ul>
+                  <li>Microprocessors</li>
+                  <li>Memory devices</li>
+                  <li>Transistors</li>
+                  <li>Integrated circuits</li>
+                  <li>Modern computing systems</li>
+                </ul>
+
+                <h4>Common Semiconductor Materials</h4>
+                <ul>
+                  <li>Silicon</li>
+                  <li>Germanium</li>
+                  <li>Gallium arsenide</li>
+                </ul>
+
+                <h4>What Makes Semiconductors Special</h4>
+                <p>Their conductivity can be changed by energy, temperature, or doping.</p>
+              </div>
+
+              <div>
+                <h4>Band Gap</h4>
+                <p>
+                  The band gap is the gap between the valence band and conduction band.
+                  In semiconductors, the band gap is small, so electrons can be moved into conduction with enough energy.
+                </p>
+
+                <h4>Intrinsic Semiconductor</h4>
+                <p>A pure semiconductor.</p>
+                <p>Example: pure silicon.</p>
+                <p>It has very few free carriers, so conductivity is weak.</p>
+
+                <h4>Extrinsic Semiconductor</h4>
+                <p>A semiconductor that has been doped.</p>
+                <p>Doping improves conductivity by adding impurities.</p>
+              </div>
+            </div>
+
+            <h4>Doping</h4>
+            <p>Doping is adding a small amount of impurity atoms to change electrical properties.</p>
+
+            <h4>N-type Semiconductor</h4>
+            <ul>
+              <li>Doped with phosphorus</li>
+              <li>Electrons are the majority carriers</li>
+            </ul>
+
+            <h4>P-type Semiconductor</h4>
+            <ul>
+              <li>Doped with boron</li>
+              <li>Holes are the majority carriers</li>
+            </ul>
+
+            <h4>PN Junction</h4>
+            <p>When P-type and N-type are joined, a PN junction is formed that controls current flow.</p>
+            <p><strong>Why it matters:</strong> It is used in diodes and transistors and is the foundation of many electronic devices.</p>
+
+            <h4>Applications</h4>
+            <ul>
+              <li>CPUs</li>
+              <li>Memory chips</li>
+              <li>AI processors</li>
+              <li>Quantum computing</li>
+              <li>Electric vehicles</li>
+              <li>Renewable energy systems</li>
+            </ul>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Know what a semiconductor is</li>
+              <li>Understand intrinsic vs extrinsic</li>
+              <li>Remember N-type and P-type differences</li>
+              <li>Know what a PN junction is and why it matters</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-1-7" data-title="1.7 Diodes and Applications">
+            <h3>1.7 DIODES AND APPLICATIONS</h3>
+            <p>
+              A diode is a device with two electrodes, an anode and a cathode. It allows current to flow mainly in one direction.
+            </p>
+            <p>Di means two, and ode means electrodes.</p>
+
+            <div class="lesson-grid">
+              <div>
+                <h4>Terminals</h4>
+                <ul>
+                  <li>Anode: positive terminal</li>
+                  <li>Cathode: negative terminal</li>
+                </ul>
+
+                <h4>How a Diode Works</h4>
+                <p>A diode is usually made from a PN junction that decides whether current can pass.</p>
+
+                <h4>Depletion Region</h4>
+                <p>
+                  When P-type and N-type materials are joined, electrons and holes combine near the junction.
+                  This creates a region with almost no free charge carriers called the depletion region.
+                </p>
+                <p>This region acts as a barrier to current flow.</p>
+
+                <h4>Forward Bias</h4>
+                <ul>
+                  <li>Positive voltage to P-side</li>
+                  <li>Negative voltage to N-side</li>
+                  <li>Barrier becomes smaller</li>
+                  <li>Current can flow</li>
+                  <li>For silicon: about 0.7 V needed</li>
+                  <li>For germanium: about 0.3 V needed</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>Reverse Bias</h4>
+                <ul>
+                  <li>Positive and negative sides are swapped</li>
+                  <li>Barrier becomes larger</li>
+                  <li>Current cannot flow normally</li>
+                  <li>Very small leakage current may flow</li>
+                </ul>
+
+                <p class="key-sentence">Important meaning: a diode behaves like a one-way gate for electricity.</p>
+
+                <h4>Types of Diodes</h4>
+                <ul>
+                  <li>Zener diode: voltage regulation</li>
+                  <li>LED: light emission</li>
+                  <li>TVS diode: spike protection</li>
+                  <li>Blocking diode: prevents reverse current</li>
+                  <li>Rectifier diode: AC to DC conversion</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>Series and Parallel Connections</h4>
+            <p><strong>Diodes in series:</strong></p>
+            <ul>
+              <li>Same current through all diodes</li>
+              <li>Voltage drops add up</li>
+              <li>Useful for higher voltage handling</li>
+            </ul>
+            <p><strong>Diodes in parallel:</strong></p>
+            <ul>
+              <li>Voltage stays same across branches</li>
+              <li>Current divides among branches</li>
+              <li>Useful for load sharing</li>
+            </ul>
+
+            <h4>Applications</h4>
+            <ul>
+              <li>Power supplies</li>
+              <li>Voltage regulation</li>
+              <li>Circuit protection</li>
+              <li>LED indicators</li>
+              <li>Signal processing</li>
+              <li>Embedded systems and IoT</li>
+              <li>Solar panels</li>
+              <li>Microcontroller protection</li>
+            </ul>
+
+            <h4>Examples from Your Material</h4>
+            <ul>
+              <li>TVS diode protects a microcontroller from voltage spikes</li>
+              <li>Blocking diodes prevent battery discharge in solar systems</li>
+              <li>LEDs show system status in IoT devices</li>
+            </ul>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Know diode definition and terminals</li>
+              <li>Understand forward and reverse bias</li>
+              <li>Remember depletion region role</li>
+              <li>Know common diode applications</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-1-9" data-title="1.9 Basics of Instrumentation">
+            <h3>1.9 BASICS OF INSTRUMENTATION</h3>
+            <p>
+              Instrumentation means the use of tools and systems to measure and control physical variables.
+            </p>
+            <p>
+              This is important because machines need real-world data to work intelligently. Sensors help machines sense the environment, and controllers
+              help decide what action to take.
+            </p>
+
+            <h4>Why It Matters for CS</h4>
+            <ul>
+              <li>Sensors collect data from the environment</li>
+              <li>Software processes this data</li>
+              <li>Control systems act based on the data</li>
+            </ul>
+
+            <div class="lesson-grid">
+              <div>
+                <h4>Main Parts of Instrumentation</h4>
+                <p><strong>Sensors:</strong> the senses of a machine. They detect temperature, pressure, motion, light, humidity, gas, distance, and force.</p>
+                <p><strong>Transmitters:</strong> send sensor data to controllers.</p>
+                <p><strong>Controllers:</strong> make decisions from sensor data.</p>
+                <p><strong>Actuators:</strong> perform physical action like opening a valve, moving a motor, or switching on a fan.</p>
+
+                <h4>Measuring Instruments</h4>
+                <ul>
+                  <li>Thermometer -> temperature</li>
+                  <li>Barometer -> pressure</li>
+                  <li>Accelerometer -> motion/speed</li>
+                  <li>Proximity sensor -> distance/object detection</li>
+                  <li>Light sensor -> light intensity</li>
+                  <li>Humidity sensor -> moisture in air</li>
+                  <li>Gas sensor -> gas concentration</li>
+                  <li>Force sensor -> force/weight</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>How Sensors Convert Data</h4>
+                <p>Sensors detect environmental changes and convert them into electrical signals.</p>
+
+                <h4>Sensor Types by Conversion</h4>
+                <ul>
+                  <li>Resistive sensors: change resistance</li>
+                  <li>Capacitive sensors: change capacitance</li>
+                  <li>Piezoelectric sensors: generate voltage from pressure/force</li>
+                </ul>
+
+                <h4>Signal Conditioning</h4>
+                <p>Raw sensor signals may be weak or noisy, so they need:</p>
+                <ul>
+                  <li>Amplification</li>
+                  <li>Filtering</li>
+                  <li>Linearization</li>
+                  <li>Isolation</li>
+                </ul>
+
+                <h4>ADC</h4>
+                <p>Most sensors are analog, but computers are digital, so ADC is needed.</p>
+                <p><strong>ADC Steps:</strong></p>
+                <ol>
+                  <li>Sampling</li>
+                  <li>Quantization</li>
+                  <li>Encoding</li>
+                </ol>
+              </div>
+            </div>
+
+            <h4>Applications</h4>
+            <ul>
+              <li>Self-driving cars</li>
+              <li>Smart homes</li>
+              <li>Industrial automation</li>
+              <li>Smart agriculture</li>
+              <li>Medical devices</li>
+              <li>Energy management systems</li>
+            </ul>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Know the meaning of instrumentation</li>
+              <li>Remember the four main parts</li>
+              <li>Understand sensor-to-signal conversion</li>
+              <li>Know why ADC is needed</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="module reveal" id="module-2" data-title="Module 2">
+          <header class="module-header">
+            <p class="module-kicker">Module 2</p>
+            <h2>MODULE 2: DIGITAL ELECTRONICS AND LOGIC</h2>
+            <p>Digital Electronics and Logic.</p>
+          </header>
+
+          <article class="lesson reveal" id="lesson-2-1" data-title="2.1 Intro to Digital Electronics">
+            <h3>2.1 INTRODUCTION TO DIGITAL ELECTRONICS, DIGITAL SYSTEMS, AND DIGITAL LOGIC</h3>
+            <p>
+              Electronics is the branch of science and engineering that controls and manipulates electric current to process,
+              transmit, and store information.
+            </p>
+
+            <h4>Electronics Types</h4>
+            <ol>
+              <li>Analog electronics</li>
+              <li>Digital electronics</li>
+            </ol>
+
+            <div class="lesson-grid">
+              <div>
+                <h4>Analog Electronics</h4>
+                <ul>
+                  <li>Continuous signals</li>
+                  <li>Values vary smoothly over time</li>
+                  <li>Used in radio and audio systems</li>
+                </ul>
+
+                <h4>Digital Electronics</h4>
+                <ul>
+                  <li>Discrete signals</li>
+                  <li>Uses only 0 and 1</li>
+                  <li>Used in computing, communication, and embedded systems</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4>Digital States</h4>
+                <ul>
+                  <li>OFF = 0</li>
+                  <li>ON = 1</li>
+                </ul>
+
+                <h4>Why Computers Use Digital Electronics</h4>
+                <ul>
+                  <li>Faster processing</li>
+                  <li>More accuracy</li>
+                  <li>Less noise sensitivity</li>
+                  <li>Easy binary data handling</li>
+                </ul>
+
+                <h4>Digital Systems</h4>
+                <p>Input -> Processing -> Output using binary logic.</p>
+                <p><strong>Examples:</strong></p>
+                <ul>
+                  <li>Calculator</li>
+                  <li>Smartphone</li>
+                  <li>Traffic light controller</li>
+                  <li>Robot</li>
+                  <li>Vending machine</li>
+                </ul>
+
+                <h4>Digital Logic</h4>
+                <p>The rule set for binary decision-making.</p>
+              </div>
+            </div>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Understand analog vs digital</li>
+              <li>Know why digital systems use 0 and 1</li>
+              <li>Be able to explain the input-processing-output model</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-2-2" data-title="2.2 Basics of Logic Gates">
+            <h3>2.2 BASICS OF LOGIC GATES</h3>
+            <p>
+              A logic gate is a small electronic circuit that helps computers make decisions using binary inputs.
+            </p>
+
+            <h4>Why Logic Gates Are Important</h4>
+            <ul>
+              <li>Basic building blocks of digital systems</li>
+              <li>Built from transistors</li>
+              <li>Enable hardware decision-making</li>
+            </ul>
+
+            <div class="lesson-grid">
+              <div>
+                <h4>Basic Gates</h4>
+                <ul>
+                  <li><strong>AND gate:</strong> Output is 1 only if both inputs are 1.<br />Formula: Y = A &middot; B</li>
+                  <li><strong>OR gate:</strong> Output is 1 if at least one input is 1.<br />Formula: Y = A + B</li>
+                  <li><strong>NOT gate:</strong> Output is the opposite of input.<br />Formula: Y = A'</li>
+                </ul>
+
+                <h4>Universal Gates</h4>
+                <ul>
+                  <li><strong>NAND gate:</strong> NOT AND. Output is 0 only when both inputs are 1.<br />Formula: Y = (A &middot; B)'</li>
+                  <li><strong>NOR gate:</strong> NOT OR. Output is 1 only when both inputs are 0.<br />Formula: Y = (A + B)'</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Exclusive Gates</h4>
+                <ul>
+                  <li><strong>XOR gate:</strong> Output is 1 when inputs are different.<br />Formula: Y = A'B + AB'</li>
+                  <li><strong>XNOR gate:</strong> Output is 1 when inputs are the same.<br />Formula: Y = AB + A'B'</li>
+                </ul>
+
+                <h4>Real-World Connections</h4>
+                <ul>
+                  <li>AND: security conditions</li>
+                  <li>OR: choice systems</li>
+                  <li>NOT: toggling and inversion</li>
+                  <li>XOR: comparisons and adders</li>
+                  <li>NAND/NOR: CPU and circuit design</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Know the function of each gate</li>
+              <li>Learn the correct formulas</li>
+              <li>Understand the meaning of universal gates</li>
+              <li>Remember the difference between XOR and XNOR</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-2-4" data-title="2.4 Combinational and Sequential Circuits">
+            <h3>2.4 COMBINATIONAL AND SEQUENTIAL LOGIC CIRCUITS</h3>
+
+            <div class="lesson-grid split-bands">
+              <div class="band-card">
+                <h4>Combinational Circuits</h4>
+                <p>Output depends only on current inputs.</p>
+                <h4>Important Features</h4>
+                <ul>
+                  <li>No memory</li>
+                  <li>Output changes immediately with input</li>
+                  <li>Same input gives same output</li>
+                </ul>
+                <p><strong>Examples:</strong></p>
+                <ul>
+                  <li>Logic gates</li>
+                  <li>Multiplexers</li>
+                  <li>Demultiplexers</li>
+                  <li>Encoders</li>
+                  <li>Decoders</li>
+                  <li>Adders</li>
+                  <li>ALU</li>
+                </ul>
+              </div>
+
+              <div class="band-card">
+                <h4>Sequential Circuits</h4>
+                <p>Output depends on current input and past state.</p>
+                <h4>Important Features</h4>
+                <ul>
+                  <li>Have memory</li>
+                  <li>May use clock signals</li>
+                  <li>State-based output</li>
+                </ul>
+                <p><strong>Examples:</strong></p>
+                <ul>
+                  <li>Flip-flops</li>
+                  <li>Registers</li>
+                  <li>Counters</li>
+                  <li>FSMs</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lesson-grid">
+              <div>
+                <h4>Combinational Elements</h4>
+                <p><strong>Multiplexer:</strong> selects one input from many and sends it to one output.</p>
+                <p><strong>Example:</strong> choosing one TV channel from several options.</p>
+                <p><strong>Demultiplexer:</strong> takes one input and routes to one of many outputs.</p>
+                <p><strong>Encoder:</strong> converts many inputs into fewer outputs.</p>
+                <p><strong>Decoder:</strong> converts binary input into a specific output.</p>
+                <p><strong>ALU:</strong> performs arithmetic and logic operations inside the CPU.</p>
+              </div>
+              <div>
+                <h4>Sequential Elements</h4>
+                <p><strong>Flip-flops:</strong> store one bit of information.</p>
+                <p><strong>Types:</strong> SR, JK, D, T</p>
+                <p><strong>Registers:</strong> group of flip-flops storing multiple bits.</p>
+                <p><strong>Counters:</strong> count events in binary.</p>
+                <p><strong>Types:</strong> up, down, asynchronous, synchronous</p>
+                <p><strong>FSMs:</strong> state transition systems.</p>
+                <ul>
+                  <li>Mealy: output depends on state and input</li>
+                  <li>Moore: output depends on state only</li>
+                </ul>
+              </div>
+            </div>
+
+            <h4>Difference</h4>
+            <ul>
+              <li>Combinational = no memory, instant output</li>
+              <li>Sequential = memory, state-based output</li>
+            </ul>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Know the difference between combinational and sequential circuits</li>
+              <li>Understand why memory matters in sequential circuits</li>
+              <li>Learn the roles of MUX, DEMUX, registers, counters, and FSMs</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-2-6" data-title="2.6 Laws of Boolean Algebra">
+            <h3>2.6 INTRODUCTION TO LAWS OF BOOLEAN ALGEBRA</h3>
+            <p>
+              Boolean algebra is the mathematical system used for logic with two values: 1 and 0.
+            </p>
+
+            <p>
+              Why it is important:
+            </p>
+            <ul>
+              <li>Helps simplify digital circuits</li>
+              <li>Reduces gate count</li>
+              <li>Used in logic, control systems, and error detection</li>
+            </ul>
+
+            <h4>Basic Operations</h4>
+            <ul>
+              <li>AND</li>
+              <li>OR</li>
+              <li>NOT</li>
+            </ul>
+
+            <div class="law-grid">
+              <article>
+                <h4>Identity</h4>
+                <p>A + 0 = A</p>
+                <p>A &middot; 1 = A</p>
+              </article>
+              <article>
+                <h4>Null</h4>
+                <p>A + 1 = 1</p>
+                <p>A &middot; 0 = 0</p>
+              </article>
+              <article>
+                <h4>Idempotent</h4>
+                <p>A + A = A</p>
+                <p>A &middot; A = A</p>
+              </article>
+              <article>
+                <h4>Complement</h4>
+                <p>A + A' = 1</p>
+                <p>A &middot; A' = 0</p>
+              </article>
+              <article>
+                <h4>Double Complement</h4>
+                <p>A'' = A</p>
+              </article>
+              <article>
+                <h4>Commutative</h4>
+                <p>A + B = B + A</p>
+                <p>A &middot; B = B &middot; A</p>
+              </article>
+              <article>
+                <h4>Associative</h4>
+                <p>(A + B) + C = A + (B + C)</p>
+                <p>(A &middot; B) &middot; C = A &middot; (B &middot; C)</p>
+              </article>
+              <article>
+                <h4>Distributive</h4>
+                <p>A &middot; (B + C) = AB + AC</p>
+                <p>A + BC = (A + B)(A + C)</p>
+              </article>
+              <article>
+                <h4>De Morgan's Theorems</h4>
+                <p>(A + B)' = A' &middot; B'</p>
+                <p>(A &middot; B)' = A' + B'</p>
+              </article>
+            </div>
+
+            <p>These laws simplify expressions and make circuits easier to build.</p>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Memorize the Boolean laws</li>
+              <li>Know both De Morgan's theorems</li>
+              <li>Understand why simplification matters in circuit design</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-2-7" data-title="2.7 Assignment and Truth Tables">
+            <h3>2.7 BOOLEAN ALGEBRA AND TRUTH TABLES ASSIGNMENT</h3>
+            <p>This assignment asked you to:</p>
+            <ul>
+              <li>Build truth tables</li>
+              <li>Simplify Boolean expressions</li>
+              <li>Derive expressions from circuits</li>
+              <li>Find the final output of logic circuits</li>
+            </ul>
+            <p>Truth tables list every possible input combination and the corresponding output. They are used to verify whether a circuit behaves correctly.</p>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Be able to read and build truth tables</li>
+              <li>Practice simplifying expressions</li>
+              <li>Learn to trace circuits step by step</li>
+            </ul>
+          </article>
+
+          <article class="lesson reveal" id="lesson-2-8" data-title="2.8 Building Gates with NAND">
+            <h3>2.8 BUILDING ELEMENTARY LOGIC GATES USING NAND GATES</h3>
+            <p>NAND is one of the most important logic gates because it is universal.</p>
+
+            <h4>Why NAND Is Special</h4>
+            <ul>
+              <li>It can create NOT, AND, OR, NOR, XOR, and XNOR</li>
+              <li>Using one gate type simplifies hardware</li>
+              <li>It reduces cost and design complexity</li>
+            </ul>
+
+            <div class="lesson-grid">
+              <div>
+                <h4>NAND Formula and Truth</h4>
+                <p>Y = (A &middot; B)'</p>
+                <p>The output is 0 only when both inputs are 1. Otherwise, the output is 1.</p>
+
+                <h4>Building Other Gates</h4>
+                <p><strong>NOT:</strong> Tie both NAND inputs together.</p>
+                <p><strong>AND:</strong> Use NAND first, then invert the output with another NAND.</p>
+                <p><strong>OR:</strong> Invert both inputs first, then NAND them.</p>
+              </div>
+
+              <div>
+                <h4>More NAND Realizations</h4>
+                <p><strong>NOR:</strong> Build OR first, then invert the output.</p>
+                <p><strong>XOR:</strong> Use a 4-NAND structure.</p>
+                <p><strong>XNOR:</strong> Take XOR and invert it.</p>
+                <p class="key-sentence">Important idea: If NOT, AND, and OR can be made from NAND, then all logic circuits can be built from NAND.</p>
+              </div>
+            </div>
+
+            <h4>Key Points / Exam Focus</h4>
+            <ul>
+              <li>Remember NAND is universal</li>
+              <li>Know how NAND makes NOT, AND, OR, XOR, and XNOR</li>
+              <li>Be able to explain why NAND is useful in real hardware</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="module reveal" id="module-3" data-title="Module 3">
+          <header class="module-header">
+            <p class="module-kicker">Module 3</p>
+            <h2>MODULE 3</h2>
+            <p>Next learning block preview.</p>
+          </header>
+
+          <article class="lesson reveal" id="lesson-3-1" data-title="3.1 Coming Soon">
+            <h3>3.1 COMING SOON...</h3>
+            <p>The next section of this study guide will be added here.</p>
+            <p class="key-sentence">You can continue revising Modules 1 and 2 while Module 3 content is being prepared.</p>
+          </article>
+        </section>
+
+        <section class="module reveal" id="gate-diagrams" data-title="Gate Diagrams">
+          <header class="module-header">
+            <p class="module-kicker">Visual Reference</p>
+            <h2>Complete Logic Gate Diagram Atlas</h2>
+            <p>All standard symbols are included. Output bubble indicates inversion.</p>
+          </header>
+
+          <div class="gate-grid">
+            <article class="gate-card" data-gate="BUFFER">
+              <h3>BUFFER Gate</h3>
+              <svg class="gate-svg" viewBox="0 0 220 120" role="img" aria-label="Buffer gate diagram">
+                <line class="wire" x1="10" y1="60" x2="65" y2="60"></line>
+                <path class="gate-shape" d="M65 20 L65 100 L145 60 Z"></path>
+                <line class="wire" x1="145" y1="60" x2="210" y2="60"></line>
+              </svg>
+              <p><strong>Formula:</strong> Y = A</p>
+              <p class="truth-mini">0 -> 0 | 1 -> 1</p>
+            </article>
+
+            <article class="gate-card" data-gate="NOT">
+              <h3>NOT Gate</h3>
+              <svg class="gate-svg" viewBox="0 0 220 120" role="img" aria-label="Not gate diagram">
+                <line class="wire" x1="10" y1="60" x2="65" y2="60"></line>
+                <path class="gate-shape" d="M65 20 L65 100 L140 60 Z"></path>
+                <circle class="gate-bubble" cx="149" cy="60" r="8"></circle>
+                <line class="wire" x1="157" y1="60" x2="210" y2="60"></line>
+              </svg>
+              <p><strong>Formula:</strong> Y = A'</p>
+              <p class="truth-mini">0 -> 1 | 1 -> 0</p>
+            </article>
+
+            <article class="gate-card" data-gate="AND">
+              <h3>AND Gate</h3>
+              <svg class="gate-svg" viewBox="0 0 220 120" role="img" aria-label="And gate diagram">
+                <line class="wire" x1="10" y1="35" x2="60" y2="35"></line>
+                <line class="wire" x1="10" y1="85" x2="60" y2="85"></line>
+                <path class="gate-shape" d="M60 15 H108 A45 45 0 0 1 108 105 H60 Z"></path>
+                <line class="wire" x1="153" y1="60" x2="210" y2="60"></line>
+              </svg>
+              <p><strong>Formula:</strong> Y = A &middot; B</p>
+              <p class="truth-mini">00 -> 0 | 01 -> 0 | 10 -> 0 | 11 -> 1</p>
+            </article>
+
+            <article class="gate-card" data-gate="OR">
+              <h3>OR Gate</h3>
+              <svg class="gate-svg" viewBox="0 0 220 120" role="img" aria-label="Or gate diagram">
+                <line class="wire" x1="10" y1="35" x2="56" y2="35"></line>
+                <line class="wire" x1="10" y1="85" x2="56" y2="85"></line>
+                <path class="gate-shape" d="M52 15 Q90 60 52 105 H98 Q160 60 98 15 Z"></path>
+                <line class="wire" x1="160" y1="60" x2="210" y2="60"></line>
+              </svg>
+              <p><strong>Formula:</strong> Y = A + B</p>
+              <p class="truth-mini">00 -> 0 | 01 -> 1 | 10 -> 1 | 11 -> 1</p>
+            </article>
+
+            <article class="gate-card" data-gate="NAND">
+              <h3>NAND Gate</h3>
+              <svg class="gate-svg" viewBox="0 0 220 120" role="img" aria-label="Nand gate diagram">
+                <line class="wire" x1="10" y1="35" x2="60" y2="35"></line>
+                <line class="wire" x1="10" y1="85" x2="60" y2="85"></line>
+                <path class="gate-shape" d="M60 15 H108 A45 45 0 0 1 108 105 H60 Z"></path>
+                <circle class="gate-bubble" cx="161" cy="60" r="8"></circle>
+                <line class="wire" x1="169" y1="60" x2="210" y2="60"></line>
+              </svg>
+              <p><strong>Formula:</strong> Y = (A &middot; B)'</p>
+              <p class="truth-mini">00 -> 1 | 01 -> 1 | 10 -> 1 | 11 -> 0</p>
+            </article>
+
+            <article class="gate-card" data-gate="NOR">
+              <h3>NOR Gate</h3>
+              <svg class="gate-svg" viewBox="0 0 220 120" role="img" aria-label="Nor gate diagram">
+                <line class="wire" x1="10" y1="35" x2="56" y2="35"></line>
+                <line class="wire" x1="10" y1="85" x2="56" y2="85"></line>
+                <path class="gate-shape" d="M52 15 Q90 60 52 105 H98 Q160 60 98 15 Z"></path>
+                <circle class="gate-bubble" cx="167" cy="60" r="8"></circle>
+                <line class="wire" x1="175" y1="60" x2="210" y2="60"></line>
+              </svg>
+              <p><strong>Formula:</strong> Y = (A + B)'</p>
+              <p class="truth-mini">00 -> 1 | 01 -> 0 | 10 -> 0 | 11 -> 0</p>
+            </article>
+
+            <article class="gate-card" data-gate="XOR">
+              <h3>XOR Gate</h3>
+              <svg class="gate-svg" viewBox="0 0 220 120" role="img" aria-label="Xor gate diagram">
+                <line class="wire" x1="10" y1="35" x2="52" y2="35"></line>
+                <line class="wire" x1="10" y1="85" x2="52" y2="85"></line>
+                <path class="gate-shape-secondary" d="M45 15 Q83 60 45 105"></path>
+                <path class="gate-shape" d="M54 15 Q92 60 54 105 H100 Q162 60 100 15 Z"></path>
+                <line class="wire" x1="162" y1="60" x2="210" y2="60"></line>
+              </svg>
+              <p><strong>Formula:</strong> Y = A'B + AB'</p>
+              <p class="truth-mini">00 -> 0 | 01 -> 1 | 10 -> 1 | 11 -> 0</p>
+            </article>
+
+            <article class="gate-card" data-gate="XNOR">
+              <h3>XNOR Gate</h3>
+              <svg class="gate-svg" viewBox="0 0 220 120" role="img" aria-label="Xnor gate diagram">
+                <line class="wire" x1="10" y1="35" x2="52" y2="35"></line>
+                <line class="wire" x1="10" y1="85" x2="52" y2="85"></line>
+                <path class="gate-shape-secondary" d="M45 15 Q83 60 45 105"></path>
+                <path class="gate-shape" d="M54 15 Q92 60 54 105 H100 Q162 60 100 15 Z"></path>
+                <circle class="gate-bubble" cx="169" cy="60" r="8"></circle>
+                <line class="wire" x1="177" y1="60" x2="210" y2="60"></line>
+              </svg>
+              <p><strong>Formula:</strong> Y = AB + A'B'</p>
+              <p class="truth-mini">00 -> 1 | 01 -> 0 | 10 -> 0 | 11 -> 1</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="lab reveal" id="logic-lab" data-title="Logic Lab">
+          <header class="module-header">
+            <p class="module-kicker">Interactive Section</p>
+            <h2>Digital Logic Mini Lab</h2>
+            <p>Toggle inputs and switch gates to instantly observe output and truth table behavior.</p>
+          </header>
+
+          <div class="lab-grid">
+            <div class="lab-panel">
+              <label for="gate-select">Select Gate</label>
+              <select id="gate-select">
+                <option value="AND" selected>AND</option>
+                <option value="OR">OR</option>
+                <option value="NAND">NAND</option>
+                <option value="NOR">NOR</option>
+                <option value="XOR">XOR</option>
+                <option value="XNOR">XNOR</option>
+                <option value="BUFFER">BUFFER</option>
+                <option value="NOT">NOT (A only)</option>
+              </select>
+
+              <div class="toggle-row">
+                <button class="bit-toggle" data-bit="a" aria-pressed="false">A: 0</button>
+                <button class="bit-toggle" data-bit="b" aria-pressed="false">B: 0</button>
+              </div>
+
+              <div class="output-box">
+                <p>Output</p>
+                <strong id="output-value">0</strong>
+                <span id="output-led" aria-hidden="true"></span>
+              </div>
+
+              <p id="gate-formula">Formula: A &middot; B</p>
+            </div>
+
+            <div class="lab-panel">
+              <h3>Truth Table</h3>
+              <p class="truth-helper">This table remains visible for every selected gate.</p>
+              <div class="truth-table-wrap">
+                <table id="truth-table">
+                  <thead>
+                    <tr>
+                      <th>A</th>
+                      <th>B</th>
+                      <th>OUT</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module high-yield reveal" id="high-yield" data-title="End of Study Guide">
+          <header class="module-header">
+            <p class="module-kicker">End</p>
+            <h2>END OF STUDY GUIDE</h2>
+            <p>Basics of Engineering + Digital Electronics | Expanded Study Guide</p>
+          </header>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer reveal">
+      <p>End of Study Guide | Basics of Engineering + Digital Electronics</p>
+      <button id="back-to-top" aria-label="Back to top">Back to Top</button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
